@@ -1,0 +1,15 @@
+# Build output
+node_modules/
+dist/
+target/
+
+# Python virtual environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local secrets. .env.example stays tracked.
+.env
+.env.*
+!.env.example

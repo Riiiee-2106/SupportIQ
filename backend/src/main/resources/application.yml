@@ -3,8 +3,8 @@ spring:
     name: supportiq
 
   datasource:
-    url: "jdbc:postgresql://localhost:5433/supportiq"
-    username: "${POSTGRES_USER:supportiq}"
+    url: "jdbc:postgresql://127.0.0.1:5432/tracemind"
+    username: "${POSTGRES_USER:tracemind_user}"
     password: "${POSTGRES_PASSWORD}"
     driver-class-name: org.postgresql.Driver
 

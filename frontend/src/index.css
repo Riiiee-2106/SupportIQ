@@ -1,8 +1,4 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-}
-
-main {
-  padding: 2rem;
-}
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/components.css';

@@ -1,5 +1,10 @@
+import { WorkspaceProvider } from './WorkspaceContext.jsx'
 import { AppRoutes } from './routes.jsx'
 
 export function App() {
-  return <AppRoutes />
+  return (
+    <WorkspaceProvider>
+      <AppRoutes />
+    </WorkspaceProvider>
+  )
 }

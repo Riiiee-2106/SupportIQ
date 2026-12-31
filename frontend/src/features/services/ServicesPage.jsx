@@ -36,10 +36,10 @@ export function ServicesPage() {
           rowKey={(row) => row.service.id}
           rows={rows}
           columns={[
-            { key: 'name', header: 'Service', cell: (row) => <Link className="tm-link tm-mono" to={`/services/${row.service.id}`}>{row.service.id}</Link> },
-            { key: 'state', header: 'State', cell: (row) => <StatusMark value={row.metrics.state} /> },
-            { key: 'error', header: 'Error', align: 'right', cell: (row) => <span className="tm-mono">{formatPercent(row.metrics.errorRate)}</span> },
-            { key: 'p95', header: 'p95', align: 'right', cell: (row) => <span className="tm-mono">{formatMs(row.metrics.p95)}</span> },
+            { key: 'name', header: 'Service', clipTitle: (row) => row.service.id, cell: (row) => <Link className="tm-link tm-mono" to={`/services/${row.service.id}`}>{row.service.id}</Link> },
+            { key: 'state', header: 'State', width: '116px', cell: (row) => <StatusMark value={row.metrics.state} /> },
+            { key: 'error', header: 'Error', width: '76px', align: 'right', cell: (row) => <span className="tm-mono">{formatPercent(row.metrics.errorRate)}</span> },
+            { key: 'p95', header: 'p95', width: '84px', align: 'right', cell: (row) => <span className="tm-mono">{formatMs(row.metrics.p95)}</span> },
           ]}
         />
       </section>

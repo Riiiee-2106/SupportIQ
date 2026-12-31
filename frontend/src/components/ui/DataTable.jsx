@@ -3,6 +3,11 @@ export function DataTable({ caption, columns, rows, empty, rowKey }) {
     <div className="tm-table-wrap">
       <table className="tm-table">
         <caption className="tm-sr">{caption}</caption>
+        <colgroup>
+          {columns.map((column) => (
+            <col key={column.key} className={column.className} style={{ width: column.width }} />
+          ))}
+        </colgroup>
         <thead>
           <tr>
             {columns.map((column) => (
@@ -13,7 +18,7 @@ export function DataTable({ caption, columns, rows, empty, rowKey }) {
                 title={column.title}
                 style={{ textAlign: column.align }}
               >
-                {column.header}
+                <span className="tm-clip">{column.header}</span>
               </th>
             ))}
           </tr>
@@ -27,7 +32,9 @@ export function DataTable({ caption, columns, rows, empty, rowKey }) {
             <tr key={rowKey(row)}>
               {columns.map((column) => (
                 <td key={column.key} className={column.className} style={{ textAlign: column.align }}>
-                  {column.cell(row)}
+                  <div className="tm-clip" title={column.clipTitle?.(row)}>
+                    {column.cell(row)}
+                  </div>
                 </td>
               ))}
             </tr>

@@ -26,16 +26,17 @@ export function IncidentsPage() {
           rowKey={(incident) => incident.id}
           rows={incidents}
           columns={[
-            { key: 'id', header: 'ID', cell: (incident) => <span className="tm-mono">{incident.id}</span> },
-            { key: 'severity', header: 'Severity', cell: (incident) => <StatusMark value={incident.severity} /> },
+            { key: 'id', header: 'ID', width: '96px', cell: (incident) => <span className="tm-mono">{incident.id}</span> },
+            { key: 'severity', header: 'Severity', width: '108px', cell: (incident) => <StatusMark value={incident.severity} /> },
             {
               key: 'title',
               header: 'Incident',
+              clipTitle: (incident) => incident.title,
               cell: (incident) => <Link className="tm-link" to={`/incidents/${incident.id}`}>{incident.title}</Link>,
             },
-            { key: 'service', header: 'Service', cell: (incident) => <span className="tm-mono">{incident.serviceId}</span> },
-            { key: 'age', header: 'Age', align: 'right', cell: (incident) => <span className="tm-mono">{formatAge(incident.openedAt, referenceTime)}</span> },
-            { key: 'status', header: 'Status', cell: (incident) => <StatusMark value={incident.status} /> },
+            { key: 'service', header: 'Service', width: '156px', clipTitle: (incident) => incident.serviceId, cell: (incident) => <span className="tm-mono">{incident.serviceId}</span> },
+            { key: 'age', header: 'Age', width: '52px', align: 'right', cell: (incident) => <span className="tm-mono">{formatAge(incident.openedAt, referenceTime)}</span> },
+            { key: 'status', header: 'Status', width: '132px', cell: (incident) => <StatusMark value={incident.status} /> },
           ]}
         />
       </section>

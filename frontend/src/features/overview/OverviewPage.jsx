@@ -78,8 +78,8 @@ export function OverviewPage() {
         onInspect={setInspectAt}
         onZoom={setCustomRange}
       />
-      <div className="row g-0 tm-panel">
-        <div className="col-12 col-xl-7">
+      <div className="tm-overview-split">
+        <section className="tm-panel">
           <div className="tm-panel-head">
             <h2>Active incidents</h2>
             <span className="tm-meta">{incidents.length}</span>
@@ -93,18 +93,22 @@ export function OverviewPage() {
               {
                 key: 'id',
                 header: 'ID',
+                width: '96px',
+                clipTitle: (incident) => incident.id,
                 cell: (incident) => <span className="tm-mono">{incident.id}</span>,
               },
               {
                 key: 'severity',
                 header: 'Severity',
+                width: '108px',
                 cell: (incident) => <StatusMark value={incident.severity} />,
               },
               {
                 key: 'title',
                 header: 'Incident',
+                clipTitle: (incident) => incident.title,
                 cell: (incident) => (
-                  <Link className="tm-link tm-ellipsis" to={`/incidents/${incident.id}`} title={incident.title}>
+                  <Link className="tm-link" to={`/incidents/${incident.id}`}>
                     {incident.title}
                   </Link>
                 ),
@@ -112,11 +116,14 @@ export function OverviewPage() {
               {
                 key: 'service',
                 header: 'Service',
+                width: '156px',
+                clipTitle: (incident) => incident.serviceId,
                 cell: (incident) => <span className="tm-mono">{incident.serviceId}</span>,
               },
               {
                 key: 'age',
                 header: 'Age',
+                width: '52px',
                 align: 'right',
                 className: 'tm-col-optional',
                 cell: (incident) => <span className="tm-mono">{formatAge(incident.openedAt, referenceTime)}</span>,
@@ -124,18 +131,21 @@ export function OverviewPage() {
               {
                 key: 'status',
                 header: 'Status',
+                width: '132px',
                 cell: (incident) => <StatusMark value={incident.status} />,
               },
               {
                 key: 'owner',
                 header: 'Owner',
+                width: '104px',
                 className: 'tm-col-optional',
+                clipTitle: (incident) => incident.owner,
                 cell: (incident) => incident.owner,
               },
             ]}
           />
-        </div>
-        <div className="col-12 col-xl-5 tm-split-right">
+        </section>
+        <section className="tm-panel tm-overview-services">
           <div className="tm-panel-head">
             <h2>Services</h2>
             <span className="tm-meta">error rate · p95</span>
@@ -149,33 +159,36 @@ export function OverviewPage() {
               {
                 key: 'name',
                 header: 'Service',
+                clipTitle: (row) => row.service.id,
                 cell: (row) => <Link className="tm-link tm-mono" to={`/services/${row.service.id}`}>{row.service.id}</Link>,
               },
               {
                 key: 'state',
                 header: 'State',
+                width: '116px',
                 cell: (row) => <StatusMark value={row.metrics.state} />,
               },
               {
                 key: 'error',
                 header: 'Error',
+                width: '76px',
                 align: 'right',
                 cell: (row) => <span className="tm-mono">{formatPercent(row.metrics.errorRate)}</span>,
               },
               {
                 key: 'p95',
                 header: 'p95',
+                width: '84px',
                 align: 'right',
                 cell: (row) => <span className="tm-mono">{formatMs(row.metrics.p95)}</span>,
               },
             ]}
           />
-        </div>
-      </div>
-      <section className="tm-panel">
+        </section>
+        <section className="tm-panel tm-overview-deploys">
         <div className="tm-panel-head">
           <h2>Deploys</h2>
-          <span className="tm-meta">Error delta is the 30 minutes after versus the 30 minutes before</span>
+          <span className="tm-meta" title="Error delta compares the 30 minutes after the deploy with the 30 minutes before.">30 min after vs before</span>
         </div>
         <DataTable
           caption="Deploys in the selected range"
@@ -186,6 +199,8 @@ export function OverviewPage() {
             {
               key: 'time',
               header: 'Deployed',
+              width: '200px',
+              clipTitle: (deploy) => formatStamp(deploy.deployedAt),
               cell: (deploy) => (
                 <button
                   type="button"
@@ -202,22 +217,27 @@ export function OverviewPage() {
             {
               key: 'service',
               header: 'Service',
+              clipTitle: (deploy) => deploy.serviceId,
               cell: (deploy) => <span className="tm-mono">{deploy.serviceId}</span>,
             },
             {
               key: 'version',
               header: 'Version',
+              width: '88px',
               cell: (deploy) => <span className="tm-mono">{deploy.version}</span>,
             },
             {
               key: 'delta',
               header: 'Error delta',
+              width: '104px',
               align: 'right',
+              title: 'Change in error rate, 30 minutes after the deploy versus 30 minutes before.',
               cell: (deploy) => <span className={`tm-mono ${deltaClass(deploy.errorDelta)}`}>{formatDelta(deploy.errorDelta)}</span>,
             },
           ]}
         />
-      </section>
+        </section>
+      </div>
     </div>
   )
 }

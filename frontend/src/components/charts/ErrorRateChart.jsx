@@ -146,11 +146,15 @@ export function ErrorRateChart({ points, span, step, deploys, inspectAt, onInspe
           aria-valuetext={selected ? formatStamp(selected.t) : 'No points'}
           onChange={(event) => onInspect(points[Number(event.target.value)].t)}
         />
-        <p className="tm-meta">
-          {selected
-            ? `Inspecting ${formatStamp(selected.t)} · payments-gateway ${formatRate(selected.payments)} /min · checkout-api ${formatRate(selected.checkout)} /min`
-            : 'No samples in this range.'}
-          {' '}Drag across the plot to narrow the range.
+        <p className="tm-meta tm-chart-readout">
+          {selected ? (
+            <>
+              <span>Inspecting {formatStamp(selected.t)}</span>
+              <span>payments-gateway {formatRate(selected.payments)} /min</span>
+              <span>checkout-api {formatRate(selected.checkout)} /min</span>
+            </>
+          ) : <span>No samples in this range.</span>}
+          <span>Drag across the plot to narrow the range.</span>
         </p>
       </div>
     </section>

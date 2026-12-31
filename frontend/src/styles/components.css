@@ -1,0 +1,272 @@
+.tm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.tm-page-head h1 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.tm-status,
+.tm-note,
+.tm-empty {
+  color: var(--text-dim);
+}
+
+.tm-status {
+  margin-top: 2px;
+}
+
+.tm-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+.tm-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tm-panel-head h2 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.tm-meta {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-chart-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.tm-series {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text-dim);
+}
+
+.tm-series[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.tm-swatch {
+  width: 12px;
+  height: 2px;
+  background: var(--swatch, var(--line-strong));
+}
+
+.tm-series[aria-pressed="false"] .tm-swatch {
+  background: var(--line-strong);
+}
+
+.tm-chart {
+  height: 232px;
+  padding: 4px 4px 0 0;
+  user-select: none;
+}
+
+.tm-chart-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 12px 10px;
+}
+
+.tm-scrub {
+  width: 100%;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.tm-split-right {
+  border-left: 1px solid var(--line);
+}
+
+.tm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tm-table th,
+.tm-table td {
+  padding: 0 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tm-table th {
+  height: 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tm-table td {
+  height: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tm-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.tm-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tm-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tm-link:hover {
+  color: var(--accent);
+}
+
+.tm-ellipsis {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tm-text-button {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-text-button:hover {
+  color: var(--accent);
+}
+
+.tm-empty {
+  height: auto;
+  padding: 16px 12px;
+}
+
+.tm-note {
+  padding: 12px;
+}
+
+.tm-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tm-mark svg {
+  flex: none;
+}
+
+.tm-tone-nominal { color: var(--nominal); }
+.tm-tone-degraded { color: var(--degraded); }
+.tm-tone-critical { color: var(--critical); }
+.tm-tone-info { color: var(--info); }
+.tm-tone-faint { color: var(--text-faint); }
+
+.tm-tooltip {
+  min-width: 210px;
+  padding: 8px 10px;
+  background: var(--bg-inset);
+  border: 1px solid var(--line-strong);
+}
+
+.tm-tooltip-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.tm-props {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+}
+
+.tm-props div {
+  display: contents;
+}
+
+.tm-props dt,
+.tm-props dd {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tm-props dt {
+  color: var(--text-faint);
+}
+
+.tm-props div:last-child dt,
+.tm-props div:last-child dd {
+  border-bottom: 0;
+}
+
+.tm-summary {
+  max-width: 72ch;
+}
+
+@media (max-width: 1199px) {
+  .tm-split-right {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 900px) {
+  .tm-col-optional {
+    display: none;
+  }
+
+  .tm-ellipsis {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tm-page {
+    padding: 12px;
+  }
+
+  .tm-props {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-props dt {
+    min-height: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}

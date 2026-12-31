@@ -1,0 +1,322 @@
+# TraceMind
+### AI-Powered Backend Incident Intelligence Platform
+
+TraceMind is an incident investigation and observability platform designed to help developers understand application failures, investigate error patterns, and identify potential root causes faster.
+
+It brings application logs, service health, incident tracking, and AI-assisted investigation into a unified developer console.
+
+> **Status:** Active Development — Frontend and PostgreSQL infrastructure established; backend integration and AI investigation are in progress.
+
+---
+
+## Overview
+
+Modern applications generate large volumes of logs and errors across multiple services. Identifying the actual cause of an incident often requires manually correlating events, inspecting logs, and tracing failures across components.
+
+TraceMind aims to simplify this process by providing a centralized investigation workflow.
+
+### Core Goals
+
+- Centralized application log ingestion and exploration
+- Real-time service health and error monitoring
+- Automatic detection and grouping of related errors
+- Incident creation, tracking, and investigation
+- AI-assisted root-cause hypotheses backed by log evidence
+- Actionable debugging recommendations
+
+---
+
+## Product Preview
+
+TraceMind uses a dark graphite developer-console interface with a compact layout, service monitoring, incident tracking, and interactive error-rate visualization.
+
+**Planned product screens:**
+
+- Overview Dashboard
+- Logs Explorer
+- Active Incidents
+- Service Monitoring
+- Incident Investigation
+- AI Root Cause Analysis
+
+---
+
+## Architecture
+
+### Current Development Architecture
+
+The frontend and database infrastructure are established. The backend API and data integration are being developed.
+
+```mermaid
+flowchart TB
+    U["Developer / On-call Engineer"]
+
+    subgraph UI["Frontend Layer"]
+        R["React + Vite"]
+        D["TraceMind Overview Console"]
+        L["Logs / Incidents / Services UI"]
+    end
+
+    subgraph BE["Backend Layer - In Development"]
+        S["Spring Boot REST API"]
+        C["Controller Layer"]
+        SV["Service Layer"]
+        RP["Repository Layer"]
+    end
+
+    subgraph DB["Persistence Layer"]
+        P[("PostgreSQL 16")]
+        V["Docker Persistent Volume"]
+    end
+
+    U --> R
+    R --> D
+    R --> L
+    R -. "API Integration" .-> S
+    S --> C
+    C --> SV
+    SV --> RP
+    RP --> P
+    P --> V
+```
+
+### Planned AI-Enabled Architecture
+
+```mermaid
+flowchart TB
+    DEV["Developer Applications"]
+
+    subgraph FRONTEND["Frontend"]
+        REACT["React + Vite"]
+        DASH["Observability Dashboard"]
+        LOGUI["Logs Explorer"]
+        INCUI["Incident Investigation"]
+    end
+
+    subgraph BACKEND["Core Backend - Java"]
+        API["Spring Boot REST API"]
+        INGEST["Log Ingestion"]
+        DETECT["Incident Detection"]
+        INCIDENT["Incident Management"]
+        SERVICE["Service Monitoring"]
+    end
+
+    subgraph DATA["Data Layer"]
+        PG[("PostgreSQL")]
+        REDIS[("Redis - Optional")]
+    end
+
+    subgraph AI["AI Analysis Service - Python"]
+        FASTAPI["FastAPI"]
+        CLUSTER["Error Classification & Grouping"]
+        ANOMALY["Anomaly Detection"]
+        RCA["Root Cause Hypotheses"]
+        RECOMMEND["Evidence & Recommendations"]
+    end
+
+    REACT --> API
+    API --> INGEST
+    API --> DETECT
+    API --> INCIDENT
+    API --> SERVICE
+
+    INGEST --> PG
+    DETECT --> PG
+    INCIDENT --> PG
+    SERVICE --> PG
+
+    API -. "Caching" .-> REDIS
+    API --> FASTAPI
+    FASTAPI --> CLUSTER
+    FASTAPI --> ANOMALY
+    FASTAPI --> RCA
+    RCA --> RECOMMEND
+
+    DEV --> INGEST
+    API --> REACT
+```
+
+### Architectural Principles
+
+- Modular Spring Boot monolith for the core business logic
+- Separate Python AI service for analysis workloads
+- REST APIs for frontend and backend communication
+- PostgreSQL as the primary system of record
+- Stateless AI service with clear request/response contracts
+- Docker-based local infrastructure
+- Separation of presentation, business logic, and persistence
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, JavaScript, React Router |
+| UI | CSS, Bootstrap 5 utilities, Lucide |
+| Charts | Recharts |
+| Typography | IBM Plex Sans, IBM Plex Mono |
+| Backend | Java 21, Spring Boot |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | PostgreSQL 16 |
+| Database Infrastructure | Docker, Docker Compose |
+| AI Service | Python, FastAPI (planned) |
+| Testing | JUnit, Mockito, integration tests (planned) |
+| CI/CD | GitHub Actions (planned) |
+
+---
+
+## Current Features
+
+### Frontend
+
+- Dark graphite observability console
+- Production and Staging environment selection
+- Time-range selection
+- Interactive error-rate chart
+- Incident and service overview tables
+- Keyboard shortcut jump menu
+- Incident and service navigation
+- Mock observability data
+
+### Infrastructure
+
+- PostgreSQL 16 Docker configuration
+- Persistent database volume
+- Environment-based credentials
+- Health check configuration
+- Dedicated TraceMind database stack
+
+### In Development
+
+- Real log ingestion API
+- PostgreSQL-backed log storage
+- Logs Explorer integration
+- Automated incident detection
+- AI-assisted root-cause analysis
+- Real-time dashboard updates
+
+---
+
+## Local Development
+
+### Prerequisites
+
+- Node.js and npm
+- Java 21
+- Maven
+- Docker Desktop
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Riiiee-2106/SupportIQ.git
+cd SupportIQ
+```
+
+### 2. Start PostgreSQL
+
+```powershell
+Copy-Item infrastructure\tracemind\.env.example infrastructure\tracemind\.env
+
+docker compose -f infrastructure\tracemind\docker-compose.yml --env-file infrastructure\tracemind\.env up -d
+```
+
+Configure a secure password in:
+
+`infrastructure/tracemind/.env`
+
+### 3. Run the frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open:
+
+http://localhost:5173
+
+### 4. Run the Spring Boot backend
+
+Configure the database environment variables:
+
+```powershell
+$env:POSTGRES_USER="tracemind_user"
+$env:POSTGRES_PASSWORD="YOUR_DATABASE_PASSWORD"
+```
+
+Then:
+
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+Backend:
+
+http://localhost:8080
+
+> Backend API availability depends on the current implementation stage. Check the backend configuration and README updates before starting the API.
+
+---
+
+## Development Roadmap
+
+- [x] React observability console
+- [x] Interactive overview dashboard
+- [x] Incident and service navigation
+- [x] Docker PostgreSQL infrastructure
+- [ ] Spring Boot database connectivity
+- [ ] Log ingestion and retrieval APIs
+- [ ] Logs Explorer backed by PostgreSQL
+- [ ] Automated incident detection
+- [ ] Error grouping and correlation
+- [ ] Python AI analysis service
+- [ ] Evidence-backed root-cause hypotheses
+- [ ] Incident lifecycle management
+- [ ] Authentication and role-based access
+- [ ] Integration testing
+- [ ] Dockerized application deployment
+- [ ] CI/CD pipeline
+- [ ] Public demo deployment
+
+---
+
+## Engineering Focus
+
+TraceMind is being developed with an emphasis on:
+
+- Backend API design
+- Database modeling and persistence
+- Service-oriented modular architecture
+- Error handling and observability
+- AI-assisted debugging workflows
+- Maintainable code and automated testing
+- Production-style deployment practices
+
+---
+
+## Repository Structure
+
+```text
+SupportIQ/
+├── frontend/                 # TraceMind React console
+├── backend/                  # Spring Boot core API
+├── ai-service/               # Python AI service (planned)
+├── infrastructure/
+│   ├── tracemind/             # TraceMind PostgreSQL Docker setup
+│   └── compose/               # Existing SupportIQ infrastructure
+├── docs/                      # Architecture and documentation
+└── README.md
+```
+
+---
+
+## Future Vision
+
+TraceMind aims to evolve into an intelligent observability platform that not only detects application failures but also helps engineers investigate them through correlated logs, incident context, and evidence-backed AI analysis.
+
+**Built as a hands-on software engineering project focused on backend development, observability, and applied AI.**
